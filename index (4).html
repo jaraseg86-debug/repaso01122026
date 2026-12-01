@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios para Pizarra - Proporcionalidad y Porcentajes</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --primary: #1e3a8a;
+            --secondary: #0284c7;
+            --accent: #059669;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --ans-bg: #ecfdf5;
+            --ans-border: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            font-size: 20px; /* Tamaño grande pensado para proyección */
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #047857;
+        }
+
+        nav.tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 16px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
+        }
+
+        .station-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .station-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .station-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .exercise-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            border-left: 6px solid var(--secondary);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge {
+            background-color: #e0f2fe;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .exercise-text {
+            font-size: 1.25rem;
+            margin-bottom: 18px;
+        }
+
+        .exercise-text ul, .exercise-text ol {
+            margin-left: 25px;
+            margin-top: 8px;
+        }
+
+        .exercise-text li {
+            margin-bottom: 6px;
+        }
+
+        .toggle-ans-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle-ans-btn:hover {
+            background-color: var(--primary);
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 18px;
+            padding: 20px;
+            background-color: var(--ans-bg);
+            border: 2px solid var(--ans-border);
+            border-radius: 10px;
+            font-size: 1.15rem;
+        }
+
+        .answer-box.visible {
+            display: block;
+        }
+
+        .answer-box h4 {
+            color: #065f46;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .answer-box p, .answer-box li {
+            margin-bottom: 8px;
+        }
+
+        .answer-box ul {
+            margin-left: 22px;
+        }
+
+        .font-controls button {
+            padding: 8px 14px;
+            font-weight: bold;
+        }
+
+        @media print {
+            body { background: white; font-size: 14pt; }
+            .controls, nav.tabs, .toggle-ans-btn { display: none !important; }
+            .station-section { display: block !important; page-break-after: always; }
+            .answer-box { display: block !important; border: 1px solid #999; background: #f9f9f9; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>Proporcionalidad y Porcentajes — Ejercicios para Pizarra</h1>
+        <p>Modelos de práctica guiada por bloques temáticos (2 ejercicios por tipo)</p>
+    </div>
+    <div class="controls">
+        <div class="font-controls">
+            <button class="btn" onclick="changeFontSize(-2)" title="Reducir letra">A-</button>
+            <button class="btn" onclick="changeFontSize(2)" title="Aumentar letra">A+</button>
+        </div>
+        <button class="btn btn-accent" onclick="toggleAllAnswers(true)">Mostrar todas las respuestas</button>
+        <button class="btn" onclick="toggleAllAnswers(false)">Ocultar todas</button>
+    </div>
+</header>
+
+<nav class="tabs">
+    <button class="tab-btn active" onclick="showStation('estacion1', this)">1. Proporciones y Prop. Simple</button>
+    <button class="tab-btn" onclick="showStation('estacion2', this)">2. Compuesta y Repartos</button>
+    <button class="tab-btn" onclick="showStation('estacion3', this)">3. Porcentajes y Variación</button>
+    <button class="tab-btn" onclick="showStation('estacion4', this)">4. Encadenados e Interés</button>
+</nav>
+
+<!-- ==================== ESTACIÓN 1 ==================== -->
+<section id="estacion1" class="station-section active">
+    <h2 class="station-title">Bloque 1: Proporciones, Proporcionalidad Directa e Inversa</h2>
+
+    <!-- Tipo 1A: Verdadero o Falso -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 1.1 — Análisis de proporcionalidad (Verdadero / Falso)</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 1.1.a:</strong> Indica si la siguiente afirmación es verdadera o falsa y justifícalo con un ejemplo numérico:<br>
+            <em>«Al aumentar la edad de una persona, también aumenta su estatura durante la infancia. Por tanto, la edad y la estatura son magnitudes directamente proporcionales.»</em>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p><strong>Falsa.</strong> Para que dos magnitudes sean directamente proporcionales, no basta con que ambas aumenten; deben hacerlo <strong>en la misma proporción</strong> (cociente constante).</p>
+            <p><strong>Ejemplo numérico:</strong> Un niño con 2 años puede medir 85 cm. Al duplicar su edad a 4 años, no mide el doble ($85 \times 2 = 170\text{ cm}$), sino alrededor de 102 cm. Como $\frac{85}{2} \neq \frac{102}{4}$, no hay proporcionalidad directa.</p>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 1.1 — Análisis de proporcionalidad (Verdadero / Falso)</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 1.1.b:</strong> Indica si la afirmación es verdadera o falsa y justifícalo con un ejemplo numérico:<br>
+            <em>«Si un coche circula siempre a una velocidad constante de 90 km/h, la distancia recorrida y el tiempo empleado son directamente proporcionales.»</em>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p><strong>Verdadera.</strong> Al ir a velocidad constante, si el tiempo se multiplica por un número, la distancia recorrida se multiplica por ese mismo número.</p>
+            <p><strong>Ejemplo numérico:</strong> En 1 hora recorre 90 km; en 2 horas recorre 180 km; en 3 horas recorre 270 km. El cociente siempre es constante: $\frac{90}{1} = \frac{180}{2} = \frac{270}{3} = 90$.</p>
+        </div>
+    </div>
+
+    <!-- Tipo 1B: Razón y Proporción -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 1.2 — Comprobación de proporciones y cuarta proporcional</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 1.2.a:</strong>
+            <ol>
+                <li>¿Forman proporción estas razones? Justifícalo: &nbsp;&nbsp; a) $\frac{6}{15}$ y $\frac{10}{25}$ &nbsp;&nbsp;&nbsp;&nbsp; b) $\frac{8}{12}$ y $\frac{14}{20}$</li>
+                <li>Calcula el valor desconocido $x$: &nbsp;&nbsp; $\frac{x}{24} = \frac{15}{36}$</li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>1.a) Sí forman proporción:</strong> Multiplicando en cruz obtenemos el mismo resultado: $6 \times 25 = 150$ y $15 \times 10 = 150$ (ambas equivalen a $\frac{2}{5} = 0,4$).</li>
+                <li><strong>1.b) No forman proporción:</strong> $8 \times 20 = 160$, mientras que $12 \times 14 = 168$ ($160 \neq 168$).</li>
+                <li><strong>2) Cálculo de $x$:</strong> $36 \cdot x = 24 \cdot 15 \Rightarrow 36x = 360 \Rightarrow x = \frac{360}{36} = \mathbf{10}$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 1.2 — Comprobación de proporciones y cuarta proporcional</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 1.2.b:</strong>
+            <ol>
+                <li>¿Forman proporción estas razones? Justifícalo: &nbsp;&nbsp; a) $\frac{9}{21}$ y $\frac{15}{35}$ &nbsp;&nbsp;&nbsp;&nbsp; b) $\frac{7}{11}$ y $\frac{21}{32}$</li>
+                <li>Calcula el valor desconocido $x$: &nbsp;&nbsp; $\frac{18}{x} = \frac{27}{42}$</li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>1.a) Sí forman proporción:</strong> $9 \times 35 = 315$ y $21 \times 15 = 315$ (ambas simplificadas dan $\frac{3}{7}$).</li>
+                <li><strong>1.b) No forman proporción:</strong> $7 \times 32 = 224$, mientras que $11 \times 21 = 231$ ($224 \neq 231$).</li>
+                <li><strong>2) Cálculo de $x$:</strong> $27 \cdot x = 18 \cdot 42 \Rightarrow 27x = 756 \Rightarrow x = \frac{756}{27} = \mathbf{28}$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tipo 1C: Problemas de proporcionalidad directa e inversa -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 1.3 — Problemas de proporcionalidad directa e inversa</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 1.3.a:</strong> Identifica si la relación es directa (D) o inversa (I) y resuelve:
+            <ul>
+                <li><strong>a)</strong> Por 4 kg de naranjas hemos pagado 5,60 €. ¿Cuánto costarán 7 kg de las mismas naranjas?</li>
+                <li><strong>b)</strong> Un grupo de 8 pintores tarda 15 días en pintar un edificio. ¿Cuánto tardarán 12 pintores trabajando al mismo ritmo?</li>
+            </ul>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>a) Proporcionalidad Directa (D):</strong> A más kilos, mayor precio.<br>
+                $\frac{4}{5,60} = \frac{7}{x} \Rightarrow x = \frac{7 \times 5,60}{4} = \mathbf{9,80\text{ €}}$ (o reducción a la unidad: $1,40\text{ €/kg} \times 7 = 9,80\text{ €}$).</li>
+                <li><strong>b) Proporcionalidad Inversa (I):</strong> A más pintores, menos días tardan.<br>
+                $8 \times 15 = 12 \times x \Rightarrow 120 = 12x \Rightarrow x = \frac{120}{12} = \mathbf{10\text{ días}}$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 1.3 — Problemas de proporcionalidad directa e inversa</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 1.3.b:</strong> Identifica si la relación es directa (D) o inversa (I) y resuelve:
+            <ul>
+                <li><strong>a)</strong> Para preparar 12 tortitas se necesitan 300 g de harina. ¿Cuánta harina hace falta para 20 tortitas?</li>
+                <li><strong>b)</strong> Si viajamos a una media de 100 km/h tardamos 3 horas en llegar a nuestro destino. ¿Cuánto tardaríamos a 75 km/h?</li>
+            </ul>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>a) Proporcionalidad Directa (D):</strong> A más tortitas, más harina.<br>
+                $\frac{12}{300} = \frac{20}{x} \Rightarrow x = \frac{20 \times 300}{12} = \mathbf{500\text{ g de harina}}$.</li>
+                <li><strong>b) Proporcionalidad Inversa (I):</strong> A menor velocidad, más tiempo se tarda.<br>
+                $100 \times 3 = 75 \times x \Rightarrow 300 = 75x \Rightarrow x = \frac{300}{75} = \mathbf{4\text{ horas}}$.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ESTACIÓN 2 ==================== -->
+<section id="estacion2" class="station-section">
+    <h2 class="station-title">Bloque 2: Proporcionalidad Compuesta y Repartos Proporcionales</h2>
+
+    <!-- Tipo 2A: Proporcionalidad Compuesta -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 2.1 — Proporcionalidad Compuesta</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 2.1.a:</strong> En una imprenta, 5 impresoras funcionando $4\text{ h/día}$ imprimen 3.000 folletos en 3 días. ¿Cuántos días necesitarán 6 impresoras funcionando $5\text{ h/día}$ para imprimir 6.000 folletos?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p>Comparamos cada magnitud con la incógnita (<strong>Días</strong>):</p>
+            <ul>
+                <li>Impresoras — Días: <strong>Inversa</strong> (más impresoras $
+ightarrow$ menos días).</li>
+                <li>Horas/día — Días: <strong>Inversa</strong> (más horas diarias $
+ightarrow$ menos días).</li>
+                <li>Folletos — Días: <strong>Directa</strong> (más folletos $
+ightarrow$ más días).</li>
+            </ul>
+            <p>Planteamos la proporción: $\frac{3}{x} = \frac{6}{5} \cdot \frac{5}{4} \cdot \frac{3.000}{6.000}$</p>
+            <p>Simplificando: $\frac{3}{x} = \frac{6}{5} \cdot \frac{5}{4} \cdot \frac{1}{2} = \frac{30}{40} = \frac{3}{4} \Rightarrow x = \mathbf{4\text{ días}}$.</p>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 2.1 — Proporcionalidad Compuesta</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 2.1.b:</strong> Para alimentar a 12 caballos durante 8 días se necesitan 192 kg de pienso. ¿Cuántos kilogramos de pienso harán falta para alimentar a 15 caballos durante 10 días?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p>Comparamos cada magnitud con la incógnita (<strong>Kg de pienso</strong>):</p>
+            <ul>
+                <li>Caballos — Pienso: <strong>Directa</strong> (más caballos $
+ightarrow$ más pienso).</li>
+                <li>Días — Pienso: <strong>Directa</strong> (más días $
+ightarrow$ más pienso).</li>
+            </ul>
+            <p>Planteamos la proporción: $\frac{192}{x} = \frac{12}{15} \cdot \frac{8}{10}$</p>
+            <p>Simplificando: $\frac{192}{x} = \frac{4}{5} \cdot \frac{4}{5} = \frac{16}{25} \Rightarrow x = \frac{192 \times 25}{16} = 12 \times 25 = \mathbf{300\text{ kg de pienso}}$.</p>
+        </div>
+    </div>
+
+    <!-- Tipo 2B: Repartos Directamente Proporcionales -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 2.2 — Repartos Directamente Proporcionales</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 2.2.a:</strong> Tres socios abren una cafetería aportando 5.000 €, 7.000 € y 8.000 €. Al finalizar el año obtienen unos beneficios de 6.000 € y deciden repartirlos de forma directamente proporcional a lo que aportó cada uno. ¿Cuánto corresponde a cada socio?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p>1. Suma total de aportaciones (o simplificando entre 1.000: $5 + 7 + 8 = 20$ partes).</p>
+            <p>2. Constante de proporcionalidad: $k = \frac{6.000}{20} = 300\text{ € por parte}$.</p>
+            <ul>
+                <li>Socio 1 (5 partes): $5 \times 300 = \mathbf{1.500\text{ €}}$</li>
+                <li>Socio 2 (7 partes): $7 \times 300 = \mathbf{2.100\text{ €}}$</li>
+                <li>Socio 3 (8 partes): $8 \times 300 = \mathbf{2.400\text{ €}}$</li>
+            </ul>
+            <p><em>Comprobación:</em> $1.500 + 2.100 + 2.400 = 6.000\text{ €}$.</p>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 2.2 — Repartos Directamente Proporcionales</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 2.2.b:</strong> Se reparten 420 caramelos entre tres clases de forma directamente proporcional al número de alumnos que tiene cada una: 20, 22 y 28 alumnos. ¿Cuántos caramelos recibe cada clase?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p>1. Total de alumnos: $20 + 22 + 28 = 70$ alumnos.</p>
+            <p>2. Constante de proporcionalidad: $k = \frac{420}{70} = 6\text{ caramelos por alumno}$.</p>
+            <ul>
+                <li>Clase A (20 alumnos): $20 \times 6 = \mathbf{120\text{ caramelos}}$</li>
+                <li>Clase B (22 alumnos): $22 \times 6 = \mathbf{132\text{ caramelos}}$</li>
+                <li>Clase C (28 alumnos): $28 \times 6 = \mathbf{168\text{ caramelos}}$</li>
+            </ul>
+            <p><em>Comprobación:</em> $120 + 132 + 168 = 420\text{ caramelos}$.</p>
+        </div>
+    </div>
+
+    <!-- Tipo 2C: Repartos Inversamente Proporcionales -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 2.3 — Repartos Inversamente Proporcionales</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 2.3.a:</strong> Una empresa reparte un bono de 1.200 € entre tres trabajadores de forma inversamente proporcional a sus días de baja en el año: 2, 3 y 6 días. ¿Cuánto recibe cada trabajador? Comprueba la suma.
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p>1. Repartir inversamente a 2, 3 y 6 equivale a repartir directamente a $\frac{1}{2}$, $\frac{1}{3}$ y $\frac{1}{6}$.</p>
+            <p>2. Reducimos a común denominador ($\text{m.c.m.}(2,3,6) = 6$): $\frac{3}{6}$, $\frac{2}{6}$ y $\frac{1}{6}$. Repartimos directamente a <strong>3, 2 y 1</strong>.</p>
+            <p>3. Total de partes: $3 + 2 + 1 = 6$. Constante: $k = \frac{1.200}{6} = 200\text{ € por parte}$.</p>
+            <ul>
+                <li>Trabajador 1 (2 días $\rightarrow 3$ partes): $3 \times 200 = \mathbf{600\text{ €}}$</li>
+                <li>Trabajador 2 (3 días $\rightarrow 2$ partes): $2 \times 200 = \mathbf{400\text{ €}}$</li>
+                <li>Trabajador 3 (6 días $\rightarrow 1$ parte): $1 \times 200 = \mathbf{200\text{ €}}$</li>
+            </ul>
+            <p><em>Comprobación:</em> $600 + 400 + 200 = 1.200\text{ €}$.</p>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 2.3 — Repartos Inversamente Proporcionales</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 2.3.b:</strong> En una carrera popular se reparten 660 € de premio entre los tres primeros clasificados de forma inversamente proporcional al orden de llegada: 1.º, 2.º y 3.º puesto. ¿Cuánto gana cada corredor?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p>1. Repartimos directamente a los inversos: $\frac{1}{1}$, $\frac{1}{2}$ y $\frac{1}{3}$.</p>
+            <p>2. Común denominador ($\text{m.c.m.}(1,2,3) = 6$): $\frac{6}{6}$, $\frac{3}{6}$ y $\frac{2}{6}$. Repartimos proporcionalmente a <strong>6, 3 y 2</strong>.</p>
+            <p>3. Total de partes: $6 + 3 + 2 = 11$. Constante: $k = \frac{660}{11} = 60\text{ € por parte}$.</p>
+            <ul>
+                <li>1.º puesto (6 partes): $6 \times 60 = \mathbf{360\text{ €}}$</li>
+                <li>2.º puesto (3 partes): $3 \times 60 = \mathbf{180\text{ €}}$</li>
+                <li>3.º puesto (2 partes): $2 \times 60 = \mathbf{120\text{ €}}$</li>
+            </ul>
+            <p><em>Comprobación:</em> $360 + 180 + 120 = 660\text{ €}$.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ESTACIÓN 3 ==================== -->
+<section id="estacion3" class="station-section">
+    <h2 class="station-title">Bloque 3: Porcentajes y Variaciones Porcentuales</h2>
+
+    <!-- Tipo 3A: Error típico / Verdadero o Falso -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 3.1 — Detección de errores conceptuales</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 3.1.a:</strong> Indica si la afirmación es verdadera o falsa y, si es falsa, corrígela:<br>
+            <em>«El 0,2% de 500 es 100, porque 0,2 es la quinta parte.»</em>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p><strong>Falsa.</strong> 100 es el <strong>20%</strong> de 500 ($0,20 \times 500 = 100$).</p>
+            <p><strong>Corrección:</strong> El $0,2\%$ equivale a $\frac{0,2}{100} = 0,002$. Por tanto, el $0,2\%$ de 500 es $0,002 \times 500 = \mathbf{1}$.</p>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 3.1 — Detección de errores conceptuales</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 3.1.b:</strong> Indica si la afirmación es verdadera o falsa y, si es falsa, corrígela:<br>
+            <em>«Calcular el 150% de una cantidad es lo mismo que sumar la mitad a dicha cantidad.»</em>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <p><strong>Verdadera.</strong> El $150\% = \frac{150}{100} = 1,5 = 1 + 0,5$, es decir, el total ($100\%$) más su mitad ($50\%$).</p>
+            <p><strong>Ejemplo:</strong> El $150\%$ de 40 es $1,5 \times 40 = 60$, que coincide con $40 + 20 = 60$.</p>
+        </div>
+    </div>
+
+    <!-- Tipo 3B: Los 3 problemas básicos de porcentajes -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 3.2 — Parte, Total y Porcentaje</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 3.2.a:</strong> Resuelve los tres casos:
+            <ol>
+                <li>Calcula el 32% de 250.</li>
+                <li>En una clase de 30 alumnos, 12 llevan gafas. ¿Qué porcentaje representan?</li>
+                <li>El 40% de los asistentes a un concierto son menores de edad. Si hay 180 menores, ¿cuántas personas asistieron en total?</li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ol>
+                <li><strong>Parte:</strong> $0,32 \times 250 = \mathbf{80}$.</li>
+                <li><strong>Porcentaje:</strong> $\frac{12}{30} = 0,4 
+ightarrow \mathbf{40\%}$.</li>
+                <li><strong>Total:</strong> $0,40 \cdot x = 180 \Rightarrow x = \frac{180}{0,40} = \mathbf{450\text{ personas}}$.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 3.2 — Parte, Total y Porcentaje</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 3.2.b:</strong> Resuelve los tres casos:
+            <ol>
+                <li>Calcula el 15% de 640.</li>
+                <li>De un trayecto de 120 km ya hemos recorrido 90 km. ¿Qué porcentaje del viaje llevamos?</li>
+                <li>Tras gastar el 25% de mis ahorros, me he gastado 85 €. ¿Cuánto dinero tenía ahorrado al principio?</li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ol>
+                <li><strong>Parte:</strong> $0,15 \times 640 = \mathbf{96}$.</li>
+                <li><strong>Porcentaje:</strong> $\frac{90}{120} = \frac{3}{4} = 0,75 
+ightarrow \mathbf{75\%}$.</li>
+                <li><strong>Total:</strong> $0,25 \cdot x = 85 \Rightarrow x = \frac{85}{0,25} = \mathbf{340\text{ €}}$.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Tipo 3C: Índice de Variación -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 3.3 — Aumentos y disminuciones con Índice de Variación</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 3.3.a:</strong> Usa el índice de variación ($IV$) para resolver:
+            <ol>
+                <li>Tras aplicarle un descuento del 15%, unas zapatillas cuestan 68 €. ¿Cuál era su precio original?</li>
+                <li>El precio del alquiler de un piso ha pasado de 750 € a 840 €. ¿Qué porcentaje ha subido?</li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ol>
+                <li><strong>Precio inicial:</strong> Rebaja del $15\% \Rightarrow IV = 1 - 0,15 = 0,85$.<br>
+                $C_{\text{inicial}} \times 0,85 = 68 \Rightarrow C_{\text{inicial}} = \frac{68}{0,85} = \mathbf{80\text{ €}}$.</li>
+                <li><strong>Porcentaje de subida:</strong> $IV = \frac{C_{\text{final}}}{C_{\text{inicial}}} = \frac{840}{750} = 1,12$.<br>
+                Como $1,12 = 1 + 0,12$, ha subido un $\mathbf{12\%}$.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 3.3 — Aumentos y disminuciones con Índice de Variación</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 3.3.b:</strong> Usa el índice de variación ($IV$) para resolver:
+            <ol>
+                <li>Un ordenador cuesta 968 € con el 21% de IVA ya incluido. ¿Cuál es su precio sin IVA?</li>
+                <li>Una bicicleta que costaba 400 € está rebajada a 310 €. ¿Qué porcentaje de descuento le han aplicado?</li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ol>
+                <li><strong>Precio sin IVA:</strong> Aumento del $21\% \Rightarrow IV = 1 + 0,21 = 1,21$.<br>
+                $C_{\text{inicial}} \times 1,21 = 968 \Rightarrow C_{\text{inicial}} = \frac{968}{1,21} = \mathbf{800\text{ €}}$.</li>
+                <li><strong>Porcentaje de descuento:</strong> $IV = \frac{310}{400} = 0,775$.<br>
+                Como $1 - 0,775 = 0,225$, le han aplicado un descuento del $\mathbf{22,5\%}$.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ESTACIÓN 4 ==================== -->
+<section id="estacion4" class="station-section">
+    <h2 class="station-title">Bloque 4: Porcentajes Encadenados e Interés Compuesto</h2>
+
+    <!-- Tipo 4A: Verdadero o Falso en encadenados -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.1 — Verdadero / Falso en porcentajes encadenados</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.1.a:</strong> Indica si cada afirmación es verdadera o falsa y justifícalo usando el índice de variación:
+            <ol>
+                <li><em>«Si las acciones de una empresa suben un 20% un día y al día siguiente bajan un 20%, vuelven a su valor inicial.»</em></li>
+                <li><em>«Dos subidas consecutivas del 10% equivalen a una subida total del 20%.»</em></li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ol>
+                <li><strong>Falsa:</strong> $IV_{\text{total}} = 1,20 \times 0,80 = 0,96$. Al ser menor que 1, el valor final es un <strong>4% menor</strong> que el inicial.</li>
+                <li><strong>Falsa:</strong> $IV_{\text{total}} = 1,10 \times 1,10 = 1,21$. Equivale a una subida total del <strong>21%</strong> (no del 20%).</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.1 — Verdadero / Falso en porcentajes encadenados</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.1.b:</strong> Indica si cada afirmación es verdadera o falsa y justifícalo usando el índice de variación:
+            <ol>
+                <li><em>«Aplicar primero un 10% de descuento y luego un 20% da exactamente el mismo precio final que aplicar primero el 20% y luego el 10%.»</em></li>
+                <li><em>«Si un artículo sube un 50% y luego baja un 50%, pierde un 25% de su valor original.»</em></li>
+            </ol>
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ol>
+                <li><strong>Verdadera:</strong> El producto es conmutativo: $0,90 \times 0,80 = 0,72$ y $0,80 \times 0,90 = 0,72$ (en ambos casos hay un descuento total del $28\%$).</li>
+                <li><strong>Verdadera:</strong> $IV_{\text{total}} = 1,50 \times 0,50 = 0,75$. Como $1 - 0,75 = 0,25$, pierde exactamente un <strong>25%</strong> de su valor inicial.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Tipo 4B: Cálculo directo con encadenados -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.2 — Cálculo de precio final y variación global</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.2.a:</strong> Un televisor cuesta 500 €. Primero sube su precio un 10% por alta demanda y después en rebajas se descuenta un 20%. Calcula el precio final y el porcentaje de variación total.
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>Índice de variación total:</strong> $IV = 1,10 \times 0,80 = 0,88$.</li>
+                <li><strong>Precio final:</strong> $500 \times 0,88 = \mathbf{440\text{ €}}$.</li>
+                <li><strong>Variación total:</strong> Como $IV = 0,88 < 1$, supone una <strong>disminución total del 12%</strong> ($1 - 0,88 = 0,12$).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.2 — Cálculo de precio final y variación global</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.2.b:</strong> El abono de un gimnasio cuesta 40 € al mes. En enero sube un 15% y en septiembre vuelve a subir un 20%. Calcula la cuota final y el porcentaje de subida acumulado.
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>Índice de variación total:</strong> $IV = 1,15 \times 1,20 = 1,38$.</li>
+                <li><strong>Cuota final:</strong> $40 \times 1,38 = \mathbf{55,20\text{ €}}$.</li>
+                <li><strong>Variación total:</strong> Como $IV = 1,38 > 1$, supone una <strong>subida acumulada del 38%</strong> ($1,38 - 1 = 0,38$).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tipo 4C: Cálculo del valor inicial tras encadenados -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.3 — Cálculo del precio inicial tras variaciones encadenadas</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.3.a:</strong> Tras dos rebajas consecutivas del 10% y del 25%, un abrigo cuesta 108 €. ¿Cuál era su precio antes de las rebajas?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>Índice de variación total:</strong> $IV = 0,90 \times 0,75 = 0,675$.</li>
+                <li><strong>Ecuación:</strong> $C_{\text{inicial}} \times 0,675 = 108 \Rightarrow C_{\text{inicial}} = \frac{108}{0,675} = \mathbf{160\text{ €}}$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.3 — Cálculo del precio inicial tras variaciones encadenadas</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.3.b:</strong> Un paquete vacacional subió un 20% en temporada alta y luego se rebajó un 10% por reserva anticipada, quedándose en 540 €. ¿Cuál era su precio original?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>Índice de variación total:</strong> $IV = 1,20 \times 0,90 = 1,08$.</li>
+                <li><strong>Ecuación:</strong> $C_{\text{inicial}} \times 1,08 = 540 \Rightarrow C_{\text{inicial}} = \frac{540}{1,08} = \mathbf{500\text{ €}}$.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tipo 4D: Interés Compuesto -->
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.4 — Interés Compuesto (con calculadora)</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.4.a:</strong> Se invierten 3.500 € en un fondo al 4% de interés compuesto anual durante 5 años. Calcula el capital final y los intereses obtenidos (redondea a los céntimos).
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>Fórmula:</strong> $C_f = C_i \cdot (1 + r)^t = 3.500 \cdot (1 + 0,04)^5 = 3.500 \cdot (1,04)^5$</li>
+                <li><strong>Capital final:</strong> $3.500 \times 1,2166529... = \mathbf{4.258,29\text{ €}}$</li>
+                <li><strong>Intereses generados:</strong> $4.258,29 - 3.500 = \mathbf{758,29\text{ €}}$</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="exercise-card">
+        <div class="exercise-header">
+            <span class="badge">Tipo 4.4 — Interés Compuesto (con calculadora)</span>
+        </div>
+        <div class="exercise-text">
+            <strong>Ejercicio 4.4.b:</strong> Depositamos 1.800 € en una cuenta remunerada al 2,5% de interés compuesto anual durante 6 años. ¿Qué capital tendremos al cabo de ese tiempo y cuánto hemos ganado en intereses?
+        </div>
+        <button class="toggle-ans-btn" onclick="toggleAnswer(this)">Mostrar / Ocultar Respuesta</button>
+        <div class="answer-box">
+            <h4>Solución:</h4>
+            <ul>
+                <li><strong>Fórmula:</strong> $C_f = C_i \cdot (1 + r)^t = 1.800 \cdot (1 + 0,025)^6 = 1.800 \cdot (1,025)^6$</li>
+                <li><strong>Capital final:</strong> $1.800 \times 1,1596934... = \mathbf{2.087,45\text{ €}}$</li>
+                <li><strong>Intereses generados:</strong> $2.087,45 - 1.800 = \mathbf{287,45\text{ €}}$</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<script>
+    function showStation(stationId, btnElement) {
+        document.querySelectorAll('.station-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(stationId).classList.add('active');
+        btnElement.classList.add('active');
+    }
+
+    function toggleAnswer(btn) {
+        const answerBox = btn.nextElementSibling;
+        answerBox.classList.toggle('visible');
+    }
+
+    function toggleAllAnswers(show) {
+        document.querySelectorAll('.answer-box').forEach(box => {
+            if (show) {
+                box.classList.add('visible');
+            } else {
+                box.classList.remove('visible');
+            }
+        });
+    }
+
+    let currentSize = 20;
+    function changeFontSize(delta) {
+        currentSize = Math.min(30, Math.max(14, currentSize + delta));
+        document.body.style.fontSize = currentSize + 'px';
+    }
+</script>
+
+</body>
+</html>
